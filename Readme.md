@@ -1,6 +1,6 @@
 ## Teleoperation using geomagic touch
 
-**Teleoperation using doossan's SpeedlStream topic**
+**Teleoperation using doosan's SpeedlStream topic**
 
 1. Clone the official doosan-robot2 repository https://github.com/DoosanRobotics/doosan-robot2
 
