@@ -1,0 +1,14 @@
+/geomagic_doosan_bridge:
+  ros__parameters:
+    # Scaling: Higher = Robot moves faster
+    scale_linear: 2.5       # 1 cm hand move = 2.5 cm/s robot speed
+    scale_angular: 0.5      # Rotation sensitivity
+    deadband: 0.002         # 2mm deadzone to stop jitter
+    
+    # Topic Names
+    geomagic_topic: "/phantom/pose"
+    button_topic: "/phantom/button"
+    servo_topic: "/servo_node/pose_target"  # Standard MoveIt Servo topic
+    
+    # Robot Frame
+    robot_frame: "base_link"   # Double check this in your Doosan TF tree!

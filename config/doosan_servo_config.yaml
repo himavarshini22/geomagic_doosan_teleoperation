@@ -1,0 +1,92 @@
+# moveit_servo:
+#   ros__parameters:
+    ###############################################
+    # Critical Setup for Doosan
+    ###############################################
+    move_group_name: manipulator  # CHECK: If this fails, try 'dsr'
+    is_primary_planning_scene_monitor: true
+    
+    # --- Dimensions ---
+    robot_link_command_frame: base_link
+    planning_frame: base_link        # Doosan usually uses 'base_0' or 'base_link'
+    ee_frame_name: link_6          # End effector link
+
+    ###############################################
+    # Incoming Commands (From Geomagic Bridge)
+    ###############################################
+    # command_in_type: "speed_units"  # Your bridge sends speeds in m/s
+    # cartesian_command_in_topic: /servo_node/delta_twist_cmds
+    # joint_command_in_topic: /servo_node/delta_joint_cmds 
+    command_in_type: pose
+    pose_command_in_topic: /servo_node/pose_target
+
+
+    ###############################################
+    # Outgoing Commands (To Robot Controller)
+    ###############################################
+    # CRITICAL: This MUST be Float64MultiArray for velocity_controllers/JointGroupVelocityController
+    # command_out_type: std_msgs/Float64MultiArray
+    
+    # Topic you verified earlier with 'ros2 topic list'
+    # command_out_type: std_msgs/Float64MultiArray
+    # command_out_topic: /joint_group_velocity_controller/commands
+    command_out_type: trajectory_msgs/JointTrajectory
+    command_out_topic: /dsr01/gz/dsr_position_controller/joint_trajectory
+
+    publish_joint_positions: true
+    publish_joint_velocities: false
+
+    publish_period: 0.01        # 100Hz (Matches your robot update rate)
+    max_expected_latency: 0.1   # Tolerance for network lag
+
+    ###############################################
+    # Scaling & Limits
+    ###############################################
+    scale:
+      # Cartesian limits (m/s and rad/s)
+      # linear:  0.2   # Start slow (20 cm/s)
+      # rotational: 0.4
+      # # Joint limits (rad/s)
+      # joint: 0.5
+      linear:  0.05  # Start slow (20 cm/s)
+      rotational: 0.1
+      # Joint limits (rad/s)
+      joint: 0.2
+
+
+    # What to publish to the feedback loop?
+    # publish_joint_positions: false
+    # publish_joint_velocities: true
+    publish_joint_accelerations: false
+
+    ###############################################
+    # Smoothing (Prevents jerky motion)
+    ###############################################
+    use_smoothing: false
+    # smoothing_filter_plugin_name: "online_signal_smoothing::AccelerationLimitedPlugin"
+
+    ###############################################
+    # Singularity Handling
+    ###############################################
+    # Doosan robots can lock up near singularities. These settings help slide past them.
+    lower_singularity_threshold: 17.0
+    hard_stop_singularity_threshold: 30.0
+    leaving_singularity_threshold_multiplier: 2.0
+    joint_limit_margins: [0.1]
+
+    ###############################################
+    # Collision Checking
+    ###############################################
+    check_collisions: false
+    collision_check_rate: 10.0
+    self_collision_proximity_threshold: 0.01
+    scene_collision_proximity_threshold: 0.02
+    check_octomap_collisions: false 
+
+    ###############################################
+    # System Status
+    ###############################################
+    
+    # joint_topic: /joint_states
+    joint_topic: /dsr01/gz/joint_states
+    status_topic: ~/status
